@@ -7,10 +7,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
+import { registerHandlers } from '../src/app.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -28,9 +30,6 @@ const allFields = [
   ].flatMap((item) => item.fields ?? []),
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
-
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -57,14 +56,46 @@ function isAtLeast(version, required) {
   return true;
 }
 
-test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+test('every manifest action has a registered handler', async () => {
+  // Run each action through the fake Gladys: without a handler the SDK acks
+  // "not implemented".
+  const gladys = createFakeGladys();
+  registerHandlers(gladys);
   for (const action of manifest.actions ?? []) {
-    assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
+    const ack = await gladys.fake.action(action.key, {});
+    assert.ok(
+      !/not implemented/i.test(ack.error ?? ''),
+      `manifest action "${action.key}" has no handler`,
+    );
   }
+});
+
+test('every multi-language text of the manifest is in English, French, German and Spanish', () => {
+  const missing = [];
+  const visit = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => visit(item, `${path}[${index}]`));
+    } else if (value && typeof value === 'object') {
+      if (typeof value.en === 'string') {
+        for (const lang of ['en', 'fr', 'de', 'es']) {
+          if (typeof value[lang] !== 'string' || value[lang].trim() === '') {
+            missing.push(`${path}.${lang}`);
+          }
+        }
+        return;
+      }
+      for (const [key, child] of Object.entries(value)) {
+        visit(child, `${path}.${key}`);
+      }
+    }
+  };
+  visit(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the transports are the cloud only: Catlink has no local API', () => {
+  assert.deepEqual(manifest.transports, ['cloud']);
+  assert.ok(!('GLADYS_PREFER_LOCAL' in DEFAULT_CONFIG));
 });
 
 test('declaring catalog categories requires Gladys >= 4.86.0', () => {
