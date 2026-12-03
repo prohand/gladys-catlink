@@ -3,177 +3,578 @@
   "type": "device",
   "name": "Catlink",
   "description": {
-    "en": "Litières et distributeurs Catlink",
-    "fr": "Intégration Catlink pour Gladys Assistant.",
-    "de": "Catlink-Integration für Gladys Assistant.",
-    "es": "Integración de Catlink para Gladys Assistant."
+    "en": "Catlink self-cleaning litter boxes, feeders and water fountains, through the Catlink cloud.",
+    "fr": "Litières autonettoyantes, distributeurs de croquettes et fontaines Catlink, via le cloud.",
+    "de": "Selbstreinigende Katzentoiletten, Futterautomaten und Trinkbrunnen von Catlink per Cloud.",
+    "es": "Areneros autolimpiables, comederos y fuentes Catlink a través de la nube de Catlink."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-catlink:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-catlink/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Catlink account",
+        "fr": "Compte Catlink",
+        "de": "Catlink-Konto",
+        "es": "Cuenta Catlink"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the phone number and the password of the Catlink app. Catlink keeps a single session per account: create a second account, share your devices with it from the app, and use it here, or the app will be logged out at each login.",
+        "fr": "Connectez-vous avec le numéro de téléphone et le mot de passe de l'application Catlink. Catlink ne garde qu'une session par compte : créez un second compte, partagez-lui vos appareils depuis l'application et utilisez-le ici, sinon l'application sera déconnectée à chaque connexion.",
+        "de": "Melden Sie sich mit der Telefonnummer und dem Passwort der Catlink-App an. Catlink erlaubt nur eine Sitzung pro Konto: Legen Sie ein zweites Konto an, teilen Sie Ihre Geräte in der App mit ihm und verwenden Sie es hier, sonst wird die App bei jeder Anmeldung abgemeldet.",
+        "es": "Inicie sesión con el número de teléfono y la contraseña de la aplicación Catlink. Catlink solo mantiene una sesión por cuenta: cree una segunda cuenta, compártale sus dispositivos desde la aplicación y úsela aquí, o la aplicación se cerrará en cada inicio de sesión."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.catlinkus.com",
+          "label": {
+            "en": "Catlink website",
+            "fr": "Site de Catlink",
+            "de": "Catlink-Website",
+            "es": "Sitio web de Catlink"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "phone_code",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Country calling code",
+        "fr": "Indicatif téléphonique du pays",
+        "de": "Ländervorwahl",
+        "es": "Prefijo telefónico del país"
+      },
+      "description": {
+        "en": "Digits only, without + or 00: 33 for France, 32 for Belgium, 49 for Germany, 34 for Spain.",
+        "fr": "Chiffres seulement, sans + ni 00 : 33 pour la France, 32 pour la Belgique, 41 pour la Suisse.",
+        "de": "Nur Ziffern, ohne + oder 00: 49 für Deutschland, 43 für Österreich, 41 für die Schweiz.",
+        "es": "Solo dígitos, sin + ni 00: 34 para España, 52 para México, 54 para Argentina."
+      },
+      "placeholder": {
+        "en": "e.g. 33",
+        "fr": "ex. 33",
+        "de": "z. B. 49",
+        "es": "p. ej. 34"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "phone",
+      "type": "string",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Phone number",
+        "fr": "Numéro de téléphone",
+        "de": "Telefonnummer",
+        "es": "Número de teléfono"
+      },
+      "description": {
+        "en": "The number of the Catlink account, without the country calling code.",
+        "fr": "Le numéro du compte Catlink, sans l'indicatif du pays.",
+        "de": "Die Nummer des Catlink-Kontos, ohne Ländervorwahl.",
+        "es": "El número de la cuenta Catlink, sin el prefijo del país."
+      },
+      "placeholder": {
+        "en": "e.g. 612345678",
+        "fr": "ex. 612345678",
+        "de": "z. B. 15112345678",
+        "es": "p. ej. 612345678"
+      }
     },
     {
-      "key": "unit",
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      }
+    },
+    {
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
+      "default": "auto",
+      "label": {
+        "en": "Server region",
+        "fr": "Région du serveur",
+        "de": "Serverregion",
+        "es": "Región del servidor"
+      },
+      "description": {
+        "en": "Leave on automatic: the integration finds the server of your account.",
+        "fr": "Laissez sur automatique : l'intégration trouve le serveur de votre compte.",
+        "de": "Auf automatisch lassen: Die Integration findet den Server Ihres Kontos.",
+        "es": "Déjelo en automático: la integración encuentra el servidor de su cuenta."
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "global",
+          "label": {
+            "en": "Global",
+            "fr": "Mondial",
+            "de": "Global",
+            "es": "Global"
+          }
+        },
+        {
+          "value": "usa",
+          "label": {
+            "en": "United States",
+            "fr": "États-Unis",
+            "de": "USA",
+            "es": "Estados Unidos"
+          }
+        },
+        {
+          "value": "singapore",
+          "label": {
+            "en": "Singapore",
+            "fr": "Singapour",
+            "de": "Singapur",
+            "es": "Singapur"
+          }
+        },
+        {
+          "value": "china",
+          "label": {
+            "en": "China",
+            "fr": "Chine",
+            "de": "China",
+            "es": "China"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the devices are read from the Catlink cloud, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des appareils dans le cloud Catlink, en secondes (une minute minimum).",
+        "de": "Wie oft die Geräte aus der Catlink-Cloud gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los dispositivos en la nube de Catlink, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "activity_logged",
+      "label": {
+        "en": "New Catlink activity",
+        "fr": "Nouvelle activité Catlink",
+        "de": "Neue Catlink-Aktivität",
+        "es": "Nueva actividad Catlink"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new entry in the activity log of a device: a cat visit, a cleaning, a meal, a drink...",
+        "fr": "Une nouvelle entrée dans l'historique d'un appareil : passage d'un chat, nettoyage, repas, boisson...",
+        "de": "Ein neuer Eintrag im Aktivitätsprotokoll eines Geräts: Katzenbesuch, Reinigung, Mahlzeit, Trinken...",
+        "es": "Una nueva entrada en el historial de un dispositivo: visita de un gato, limpieza, comida, bebida..."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "event",
+          "type": "string",
+          "label": {
+            "en": "Activity",
+            "fr": "Activité",
+            "de": "Aktivität",
+            "es": "Actividad"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Time",
+            "fr": "Heure",
+            "de": "Uhrzeit",
+            "es": "Hora"
+          }
+        },
+        {
+          "key": "details",
+          "type": "string",
+          "label": {
+            "en": "Details",
+            "fr": "Détails",
+            "de": "Details",
+            "es": "Detalles"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alert_raised",
+      "label": {
+        "en": "Catlink alert",
+        "fr": "Alerte Catlink",
+        "de": "Catlink-Warnung",
+        "es": "Alerta Catlink"
+      },
+      "description": {
+        "en": "A device reports a new alert: waste bin full, litter low, jammed, empty food tank...",
+        "fr": "Un appareil signale une nouvelle alerte : bac plein, litière insuffisante, blocage, réservoir vide...",
+        "de": "Ein Gerät meldet eine neue Warnung: Abfallbehälter voll, wenig Streu, blockiert, Futter leer...",
+        "es": "Un dispositivo informa de una nueva alerta: cubo lleno, poca arena, atasco, depósito vacío..."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Alert message",
+            "fr": "Message de l'alerte",
+            "de": "Warnmeldung",
+            "es": "Mensaje de la alerta"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Catlink device offline or back online",
+        "fr": "Appareil Catlink hors ligne ou revenu",
+        "de": "Catlink-Gerät offline oder wieder online",
+        "es": "Dispositivo Catlink desconectado o de vuelta"
+      },
+      "description": {
+        "en": "A device lost its connection to the Catlink cloud, or got it back.",
+        "fr": "Un appareil a perdu sa connexion au cloud Catlink, ou l’a retrouvée.",
+        "de": "Ein Gerät hat die Verbindung zur Catlink-Cloud verloren oder wiederhergestellt.",
+        "es": "Un dispositivo perdió su conexión con la nube de Catlink, o la recuperó."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            },
+            {
+              "value": "online",
+              "label": {
+                "en": "Back online",
+                "fr": "De retour en ligne",
+                "de": "Wieder online",
+                "es": "De nuevo en línea"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "clean_litter_box",
+      "label": {
+        "en": "Clean the litter box",
+        "fr": "Nettoyer la litière",
+        "de": "Katzentoilette reinigen",
+        "es": "Limpiar el arenero"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Start or pause the cleaning cycle of a Catlink litter box.",
+        "fr": "Lance ou met en pause le cycle de nettoyage d'une litière Catlink.",
+        "de": "Startet oder pausiert den Reinigungszyklus einer Catlink-Katzentoilette.",
+        "es": "Inicia o pausa el ciclo de limpieza de un arenero Catlink."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Litter box",
+            "fr": "Litière",
+            "de": "Katzentoilette",
+            "es": "Arenero"
+          },
           "required": true
+        },
+        {
+          "key": "command",
+          "type": "select",
+          "required": false,
+          "default": "start",
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Orden"
+          },
+          "options": [
+            {
+              "value": "start",
+              "label": {
+                "en": "Start cleaning",
+                "fr": "Lancer le nettoyage",
+                "de": "Reinigung starten",
+                "es": "Iniciar la limpieza"
+              }
+            },
+            {
+              "value": "pause",
+              "label": {
+                "en": "Pause",
+                "fr": "Mettre en pause",
+                "de": "Pausieren",
+                "es": "Pausar"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "success",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Orden enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "dispense_food",
+      "label": {
+        "en": "Dispense food",
+        "fr": "Distribuer des croquettes",
+        "de": "Futter ausgeben",
+        "es": "Dispensar comida"
+      },
+      "description": {
+        "en": "Make a Catlink feeder dispense a number of portions.",
+        "fr": "Fait distribuer un nombre de portions à un distributeur Catlink.",
+        "de": "Lässt einen Catlink-Futterautomaten eine Anzahl Portionen ausgeben.",
+        "es": "Hace que un comedero Catlink dispense un número de porciones."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Feeder",
+            "fr": "Distributeur",
+            "de": "Futterautomat",
+            "es": "Comedero"
+          },
+          "required": true
+        },
+        {
+          "key": "portions",
+          "type": "number",
+          "required": false,
+          "default": 1,
+          "min": 1,
+          "max": 10,
+          "label": {
+            "en": "Portions",
+            "fr": "Portions",
+            "de": "Portionen",
+            "es": "Porciones"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "portions",
+          "type": "number",
+          "label": {
+            "en": "Portions dispensed",
+            "fr": "Portions distribuées",
+            "de": "Ausgegebene Portionen",
+            "es": "Porciones dispensadas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the Catlink devices",
+        "fr": "Actualiser les appareils Catlink",
+        "de": "Catlink-Geräte aktualisieren",
+        "es": "Actualizar los dispositivos Catlink"
+      },
+      "description": {
+        "en": "Read every device from the Catlink cloud now, for example before a condition.",
+        "fr": "Relit tout de suite chaque appareil dans le cloud Catlink, par exemple avant une condition.",
+        "de": "Liest sofort alle Geräte aus der Catlink-Cloud, zum Beispiel vor einer Bedingung.",
+        "es": "Lee ahora todos los dispositivos de la nube de Catlink, por ejemplo antes de una condición."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "device_count",
+          "type": "number",
+          "label": {
+            "en": "Devices",
+            "fr": "Appareils",
+            "de": "Geräte",
+            "es": "Dispositivos"
+          }
+        },
+        {
+          "key": "alert_count",
+          "type": "number",
+          "label": {
+            "en": "Devices in alert",
+            "fr": "Appareils en alerte",
+            "de": "Geräte mit Warnung",
+            "es": "Dispositivos en alerta"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "catlink_devices",
+      "label": {
+        "en": "Catlink devices",
+        "fr": "Appareils Catlink",
+        "de": "Catlink-Geräte",
+        "es": "Dispositivos Catlink"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State and alerts of your litter boxes, feeders and fountains, with clean and feed shortcuts.",
+        "fr": "État et alertes des litières, distributeurs et fontaines, avec raccourcis nettoyer et nourrir.",
+        "de": "Zustand und Warnungen der Toiletten, Futterautomaten und Brunnen, mit Reinigen und Füttern.",
+        "es": "Estado y alertas de areneros, comederos y fuentes, con atajos para limpiar y alimentar."
+      },
+      "icon": "grid",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty to list every device, or pick one to see its details and shortcuts.",
+            "fr": "Laissez vide pour lister tous les appareils, ou choisissez-en un pour ses détails et raccourcis.",
+            "de": "Leer lassen, um alle Geräte aufzulisten, oder eines für Details und Schnellaktionen wählen.",
+            "es": "Déjelo vacío para listar todos los dispositivos, o elija uno para ver sus detalles y atajos."
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }

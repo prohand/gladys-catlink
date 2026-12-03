@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4E8"/>
+      <stop offset="1" stop-color="#FFE0C2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="660" cy="80" r="150" fill="#FFB877" opacity="0.35"/>
+  <circle cx="90" cy="500" r="120" fill="#FFB877" opacity="0.3"/>
+
+  <!-- Self-cleaning litter box: a rounded dome on its base -->
+  <g transform="translate(120 120)">
+    <rect x="0" y="180" width="240" height="56" rx="20" fill="#3A3F4B"/>
+    <path d="M10 186 A110 110 0 0 1 230 186 Z" fill="#FF7A1A"/>
+    <path d="M44 186 A76 76 0 0 1 196 186 Z" fill="#FFFFFF"/>
+    <!-- entrance with a cat peeking out -->
+    <path d="M76 186 A44 44 0 0 1 164 186 Z" fill="#3A3F4B"/>
+    <path d="M94 186 L94 140 L108 154 L132 154 L146 140 L146 186 Z" fill="#FFB877"/>
+    <rect x="94" y="150" width="52" height="36" rx="14" fill="#FFB877"/>
+    <circle cx="110" cy="166" r="5" fill="#3A3F4B"/>
+    <circle cx="130" cy="166" r="5" fill="#3A3F4B"/>
+    <path d="M115 176 L120 180 L125 176" stroke="#3A3F4B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="200" cy="208" r="9" fill="#7CD992"/>
+    <rect x="36" y="203" width="60" height="10" rx="5" fill="#6B7280"/>
+  </g>
+
+  <!-- Feeder bowl and water drop -->
+  <g transform="translate(150 400)">
+    <path d="M0 0 H90 Q86 40 45 40 Q4 40 0 0 Z" fill="#FF7A1A"/>
+    <circle cx="28" cy="-6" r="8" fill="#B4683A"/>
+    <circle cx="46" cy="-9" r="8" fill="#B4683A"/>
+    <circle cx="63" cy="-5" r="8" fill="#B4683A"/>
+    <path d="M150 -34 Q172 -2 172 12 A22 22 0 0 1 128 12 Q128 -2 150 -34 Z" fill="#3BA3E6"/>
+  </g>
+
+  <!-- Name -->
+  <text x="430" y="270" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" fill="#2B2F38">Catlink</text>
+  <rect x="434" y="292" width="120" height="8" rx="4" fill="#FF7A1A"/>
+  <text x="434" y="344" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#4B5160">Litter boxes, feeders</text>
+  <text x="434" y="378" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#4B5160">and water fountains</text>
+  <text x="434" y="422" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#6B7280">for Gladys Assistant</text>
+</svg>
