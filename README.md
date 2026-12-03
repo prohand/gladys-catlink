@@ -1,8 +1,8 @@
 # Catlink
 
-Litières et distributeurs Catlink
+Catlink self-cleaning litter boxes, feeders and water fountains in [Gladys Assistant](https://gladysassistant.com), through the Catlink cloud — a port of the Home Assistant [Catlink integration](https://github.com/hasscc/catlink).
 
-_Intégration Catlink pour Gladys Assistant._
+_Litières autonettoyantes, distributeurs de croquettes et fontaines Catlink dans Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
