@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Catlink integration, created from the Gladys JavaScript template.
@@ -32,4 +34,5 @@ the notes of the version's GitHub Release.
 
 - Example devices, weather driver and their tests, inherited from the template.
 
-[Unreleased]: https://github.com/prohand/gladys-catlink/commits/main
+[Unreleased]: https://github.com/prohand/gladys-catlink/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-catlink/releases/tag/v1.1.0
